@@ -1,0 +1,38 @@
+#
+# КОНФИГУРАЦИЯ MAKO (Полностью исправленная)
+#
+# Название файла: ~/.config/mako/config
+#
+
+anchor=top-right
+
+# ФИКС 1: Прозрачный фон
+# Установлен Alpha канал E5 (примерно 90% непрозрачности)
+background-color=#02070bE5
+
+text-color=#c7c7c7
+font=JetBrainsMono Nerd Font
+
+width=280
+
+# ФИКС 2: Установка отступов от края экрана (margin).
+# Mako использует outer-margin для отступа всего списка уведомлений от края.
+# Значение '20' применит 20px отступ ко всем 4 сторонам (top, right, bottom, left).
+outer-margin=20
+
+# 'margin' в Mako - это отступ МЕЖДУ отдельными уведомлениями.
+margin=5 
+
+padding=10
+border-radius=2
+
+# ФИКС 3: Удаление белой рамки
+border-size=0 
+border-color=#c7c7c7 
+
+default-timeout=10000
+group-by=summary
+
+format=<b>%s</b>\n%b
+
+# УДАЛЕНО: frame-color, frame-width, [grouped], [transient] (параметры Dunst)

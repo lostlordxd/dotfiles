@@ -1,0 +1,124 @@
+/* Глобальный сброс */  
+* {  
+    border: none;  
+    border-radius: 0;  
+    font-family: "JetBrainsMono Nerd Font", "Font Awesome 6 Free", sans-serif;  
+    font-size: 12px;  /* Уменьшил шрифт с 13px */
+    min-height: 0;
+}  
+  
+window#waybar {  
+    background: transparent;  
+    color: white;  
+}  
+  
+/* --- ОБЩИЙ СТИЛЬ БЛОКОВ --- */  
+#workspaces,  
+#mpris,  
+#pulseaudio,  
+#cpugroup,  
+#gpugroup,  
+#memory,  
+#language,
+#tray,
+#clock {  
+    background-color: rgba(30, 30, 46, 0.4);  
+    color: #ffffff;  
+    border-radius: 3px;    /* Уменьшил радиус скругления */
+    padding: 0px 8px;      /* Сделал блоки тоньше (было 5px 10px) */
+    margin-top: 2px;       /* Уменьшил внешние отступы */
+    margin-bottom: 2px;  
+    margin-right: 4px;  
+    border: 1px solid rgba(255, 255, 255, 0.1);  
+}  
+  
+/* --- СПЕЦИАЛЬНЫЕ ОТСТУПЫ ПО КРАЯМ --- */  
+/* Теперь часы слева — им нужен отступ от левого края */
+#clock {  
+    margin-left: 2px; 
+    margin-right: 4px;
+}  
+  
+/* Трей теперь последний справа — ему нужен отступ от правого края */
+#tray {  
+    margin-right: 2px;  
+}  
+  
+#workspaces {  
+    margin-left: 0;  
+}
+#pulseaudio {
+    margin-left: 0;
+}
+  
+/* --- СТИЛИЗАЦИЯ WORKSPACES --- */  
+#workspaces button {  
+    padding: 0 4px; /* Чуть плотнее */
+    color: #e0e0e0;  
+}  
+#workspaces button.active {  
+    color: #89b4fa;  
+    font-weight: bold;  
+}  
+#workspaces button:hover {  
+    background: rgba(255, 255, 255, 0.1);  
+    border-radius: 4px;  
+}  
+  
+/* --- ВНУТРЕННОСТИ ГРУПП --- */  
+#cpugroup #cpu,  
+#cpugroup #temperature,  
+#gpugroup #custom-gpu,  
+#gpugroup #temperature {  
+    background-color: transparent;  
+    padding: 0;  
+    margin: 0;  
+    border: none;  
+}  
+  
+#cpugroup #temperature,  
+#gpugroup #temperature {  
+    margin-left: 6px;  
+    color: #fab387;  
+}  
+  
+/* --- ЦВЕТА --- */  
+#cpu { color: #89b4fa; }  
+#custom-gpu { color: #f38ba8; }  
+#memory { color: #a6e3a1; }  
+#mpris { color: #cba6f7; }  
+#clock { font-weight: bold; }  
+  
+#language {  
+    color: #94e2d5;  
+    font-weight: bold;  
+}  
+  
+#temperature.critical {  
+    color: #ff0000;  
+    animation-name: blink;  
+    animation-duration: 0.5s;  
+    animation-iteration-count: infinite;  
+    animation-direction: alternate;  
+}  
+  
+@keyframes blink {  
+    to { color: #ffffff; }  
+}
+/* --- СТИЛИ ВСПЛЫВАЮЩИХ ПОДСКАЗОК (TOOLTIPS) --- */
+tooltip {
+    /* Точно такой же цвет фона как у модулей (0.4) */
+    background-color: rgba(30, 30, 46, 0.4); 
+    
+    /* Точно такая же рамка */
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+    
+    /* Такой же радиус скругления (у модулей стоит 3px) */
+    border-radius: 3px; 
+}
+
+tooltip label {
+    color: #ffffff;
+    font-family: "JetBrainsMono Nerd Font", sans-serif;
+    padding: 4px;
+}

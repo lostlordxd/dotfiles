@@ -1,0 +1,119 @@
+{  
+    "layer": "top",  
+    "position": "top",  
+    "height": 26, /* Уменьшил высоту с 34 до 26 */
+  
+    // --- СЛЕВА: Часы, Громкость и Музыка ---  
+    "modules-left": [  
+        "clock",       // <-- Часы теперь здесь (первые)
+        "pulseaudio",  
+        "mpris"  
+    ],  
+  
+    // --- ЦЕНТР: Рабочие столы ---  
+    "modules-center": [  
+        "hyprland/workspaces"  
+    ],  
+  
+    // --- СПРАВА: Железо, RAM, Язык, Трей ---  
+    "modules-right": [  
+        "group/cpugroup",  
+        "group/gpugroup",  
+        "memory",  
+        "hyprland/language",
+        "tray"         // <-- Часы убраны отсюда
+    ],  
+  
+    "hyprland/workspaces": {  
+        "persistent-workspaces": {  
+            "*": 5  
+        }  
+    },  
+  
+    // --- ЯЗЫК (Раскладка) ---  
+    "hyprland/language": {  
+        "format": " {}",  
+        "format-en": "EN",  
+        "format-ru": "RU"  
+    },  
+  
+    "mpris": {  
+        "format": "  {title} - {artist}",  
+        "format-paused": "  {title} - {artist}",  
+        "max-length": 30, /* Чуть сократил длину текста плеера */
+        "interval": 1  
+    },  
+  
+    "pulseaudio": {  
+        "format": "{icon} {volume}%",  
+        "format-muted": " Muted",  
+        "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle",  
+        "format-icons": { "default": ["", "", ""] }  
+    },  
+  
+    // --- ГРУППЫ ЖЕЛЕЗА ---  
+    "group/cpugroup": {  
+        "orientation": "horizontal",  
+        "modules": ["cpu", "temperature#cpu"]  
+    },  
+    "cpu": {  
+        "interval": 2,  
+        "format": " {usage}%",  
+        "tooltip": false  
+    },  
+    "temperature#cpu": {  
+        "hwmon-path": "/sys/class/hwmon/hwmon2/temp1_input",  
+        "critical-threshold": 80,  
+        "format": " {temperatureC}°C"   
+    },  
+  
+    "group/gpugroup": {  
+        "orientation": "horizontal",  
+        "modules": ["custom/gpu", "temperature#gpu"]  
+    },  
+    "custom/gpu": {  
+        "exec": "radeontop -d - -l 1 2>/dev/null | grep -o 'gpu [0-9]\\+' | awk '{print \"󰢮 \" $2\"%\"}' || echo '󰢮 N/A'",  
+        "return-type": "",  
+        "interval": 2,  
+        "tooltip": false  
+    },  
+    "temperature#gpu": {  
+        "hwmon-path": "/sys/class/hwmon/hwmon1/temp1_input",  
+        "critical-threshold": 80,  
+        "format": " {temperatureC}°C"  
+    },  
+  
+    "memory": {  
+        "interval": 10,  
+        "format": " {percentage}%",  
+        "tooltip-format": "{used:0.1f}G used"  
+    },  
+  
+    "clock": {
+        "format": "{:%H:%M   %d/%m}",
+        "tooltip-format": "<tt><small>{calendar}</small></tt>",
+        "calendar": {
+            "mode"          : "month",
+            "mode-mon-col"  : 3,
+            "weeks-pos"     : "right",
+            "on-scroll"     : 1,
+            "format": {
+                "months":     "<span color='#ffead3'><b>{}</b></span>",
+                "days":       "<span color='#ecc6d9'><b>{}</b></span>",
+                "weeks":      "<span color='#99ffdd'><b>W{}</b></span>",
+                "weekdays":   "<span color='#ffcc66'><b>{}</b></span>",
+                "today":      "<span color='#ff6699'><b><u>{}</u></b></span>"
+            }
+        },
+        "actions":  {
+            "on-click-right": "mode",
+            "on-scroll-up": "shift_up",
+            "on-scroll-down": "shift_down"
+        }
+    },
+  
+    "tray": {
+        "icon-size": 14, /* Уменьшил иконки трея */
+        "spacing": 8
+    }
+}
